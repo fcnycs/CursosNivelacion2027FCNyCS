@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="Cursos de Nivelación · Ingreso 2027 - FCNyCS UNPSJB">
-<meta property="og:description" content="Elegí tu sede y tu carrera: qué cursos tenés que hacer, cómo inscribirte y a quién consultar.">
+<meta property="og:description" content="Elegí tu sede y tu carrera: qué cursos hay disponibles, cómo inscribirte y a quién consultar.">
 <meta property="og:url" content="https://fcnycs.github.io/CursosNivelacion2027FCNyCS/">
 <meta property="og:image" content="https://fcnycs.github.io/CursosNivelacion2027FCNyCS/compartir.jpg">
 <meta property="og:image:width" content="1200">
@@ -556,7 +556,7 @@
     <div class="contenedor">
       <p class="antetitulo">Cursos de nivelación</p>
       <h1>Ingreso <span class="anio">2027</span></h1>
-      <p class="bajada">Elegí tu sede y tu carrera: te mostramos qué cursos tenés que hacer, cómo inscribirte y a quién consultar.</p>
+      <p class="bajada">Elegí tu sede y tu carrera: te mostramos qué cursos hay disponibles, cómo inscribirte y a quién consultar.</p>
     </div>
   </section>
 
@@ -852,10 +852,10 @@
     const carrera = estado.carrera ? nombreCarrera.get(estado.carrera) : "";
     let txt;
     if (!n) txt = "No encontramos cursos para esta búsqueda.";
-    else if (!sede && !carrera) txt = `Hay <strong>${plural(n, "curso", "cursos")}</strong> en ${plural(sedes, "sede", "sedes")}. Elegí tu sede y tu carrera para ver solo los tuyos.`;
-    else if (sede && !carrera) txt = `<strong>${plural(n, "curso", "cursos")}</strong> en ${esc(sede)}. Elegí tu carrera para ver cuáles tenés que hacer.`;
-    else if (!sede) txt = `Para <strong>${esc(carrera)}</strong> hay ${plural(n, "curso", "cursos")} en ${plural(sedes, "sede", "sedes")}. Elegí tu sede para ver los tuyos.`;
-    else txt = `Para estudiar <strong>${esc(carrera)}</strong> en <strong>${esc(sede)}</strong>: ${n === 1 ? "este es el curso" : `estos son los ${n} cursos`}.`;
+    else if (!sede && !carrera) txt = `Hay <strong>${plural(n, "curso", "cursos")}</strong> en ${plural(sedes, "sede", "sedes")}. Elegí tu sede y tu carrera para ver los que hay para vos.`;
+    else if (sede && !carrera) txt = `<strong>${plural(n, "curso", "cursos")}</strong> en ${esc(sede)}. Elegí tu carrera para ver cuáles hay disponibles.`;
+    else if (!sede) txt = `Para <strong>${esc(carrera)}</strong> hay ${plural(n, "curso", "cursos")} en ${plural(sedes, "sede", "sedes")}. Elegí tu sede para ver los que se dictan ahí.`;
+    else txt = `Para estudiar <strong>${esc(carrera)}</strong> en <strong>${esc(sede)}</strong> hay ${n === 1 ? "1 curso disponible" : `${n} cursos disponibles`}.`;
     resumen.innerHTML = txt;
   }
 

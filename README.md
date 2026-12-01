@@ -1,6 +1,6 @@
 # Cursos de Nivelación · Ingreso 2027 · FCNyCS – UNPSJB
 
-Página para difundir los cursos de nivelación del Ingreso 2027 de la Facultad de Ciencias Naturales y Ciencias de la Salud (UNPSJB). Cada persona elige su **sede** y su **carrera** y ve qué cursos le corresponden, con el botón y el código QR para inscribirse o consultar, y el flyer de cada curso para descargar o compartir.
+Página para difundir los cursos de nivelación del Ingreso 2027 de la Facultad de Ciencias Naturales y Ciencias de la Salud (UNPSJB). Cada persona elige su **sede** y su **carrera** y ve qué cursos hay disponibles, con el botón y el código QR para inscribirse o consultar, y el flyer de cada curso para descargar o compartir.
 
 **Página publicada:** https://fcnycs.github.io/CursosNivelacion2027FCNyCS/
 
