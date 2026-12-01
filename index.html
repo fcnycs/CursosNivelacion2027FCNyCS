@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<!--
+  Cursos de nivelación · Ingreso 2027 · Facultad de Ciencias Naturales y Ciencias de la Salud (UNPSJB)
+  Autor: Cristian Ariel Galego, 2026.⁠​‌​​​​‌‌​‌​​​​​‌​‌​​​‌‌‌​​‌​‌‌​‌​​‌‌​​‌​​​‌‌​​​​​​‌‌​​‌​​​‌‌​‌‌​⁠
+  Desarrollado con asistencia de Claude (IA de Anthropic).
+  Diseño adaptado al del sitio nuevo de la Facultad.
+  Los cursos se cargan en el archivo cursos.js: para sumar uno no hace falta tocar esta página.
+-->
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1f27c8">
+<title>Cursos de Nivelación · Ingreso 2027 - FCNyCS UNPSJB</title>
+<meta name="description" content="Cursos de nivelación del Ingreso 2027 de la Facultad de Ciencias Naturales y Ciencias de la Salud (UNPSJB) en Comodoro Rivadavia, Trelew, Puerto Madryn y Esquel: elegí tu sede y tu carrera y encontrá cómo inscribirte.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Cursos de Nivelación · Ingreso 2027 - FCNyCS UNPSJB">
+<meta property="og:description" content="Elegí tu sede y tu carrera: qué cursos tenés que hacer, cómo inscribirte y a quién consultar.">
+<meta property="og:url" content="https://fcnycs.github.io/CursosNivelacion2027FCNyCS/">
+<meta property="og:image" content="https://fcnycs.github.io/CursosNivelacion2027FCNyCS/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cursos de nivelación, Ingreso 2027, Facultad de Ciencias Naturales y Ciencias de la Salud">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Cristian Ariel Galego">
+
+<!-- Letras del sitio nuevo: Raleway (textos) y Poppins (botones, rótulos y datos). Si no cargan, quedan las del sistema. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ==========================================================================
+     Diseño del sitio nuevo de la Facultad (FCN futura): colores, letras, cabecera, portada y pie.
+     El mismo de las otras páginas (calendario, mesas de examen y Quiero Inscribirme).
+     ========================================================================== */
+  :root {
+    --azul: #1f27c8;          /* el azul del sitio: cabecera, pie, títulos y enlaces */
+    --azul-hover: #161da0;
+    --azul-fondo: #eef0ff;    /* fondo suave para lo que se marca al pasar el mouse */
+    --verde: #7ed6a6;         /* verde de acento: botones */
+    --verde-hover: #6fcc99;
+    --verde-oscuro: #1b8f5a;  /* rótulos en verde (como "Sedes" en el sitio) */
+    --texto: #333333;
+    --texto-suave: #686868;
+    --linea: #e4e6f2;
+    --gris-fondo: #f5f6fa;
+    --blanco: #ffffff;
+    --amarillo: #ffee58;      /* resaltador (el amarillo del sitio) */
+    --resaltado: #fff3a6;     /* el mismo amarillo, más suave, para marcar la carrera elegida */
+    --oro: #f6c445;           /* el dorado de los flyers ("2027") */
+    --celeste: #1576a8;       /* la franja celeste de los flyers */
+    --sombra: 0 1px 2px rgba(18, 24, 90, .06), 0 8px 22px rgba(18, 24, 90, .08);
+    --fuente: "Raleway", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;     /* textos y títulos */
+    --fuente-ui: "Poppins", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;  /* botones, rótulos, datos */
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html:has(dialog[open]) { overflow: hidden; }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--blanco);
+    color: var(--texto);
+    font-family: var(--fuente);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    letter-spacing: -.1px;
+    font-variant-numeric: lining-nums;   /* Raleway trae números "antiguos" por defecto: así se leen mejor */
+  }
+  main { flex: 1 0 auto; }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .contenedor { max-width: 75rem; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+  @media (max-width: 30rem) { .contenedor { padding-left: 1rem; padding-right: 1rem; } }
+  svg.ico { flex: none; width: 1.15em; height: 1.15em; }
+
+  /* ---------- Cabecera: la barra azul del sitio, solo con el logo ----------
+     Si esta página se incorpora dentro del sitio, la cabecera y el pie sobran: el sitio pone los suyos. */
+  .sitio-cab {
+    position: relative;
+    z-index: 20;
+    background: var(--azul);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .18);
+  }
+  .sitio-cab .fila {
+    display: flex;
+    align-items: center;
+    max-width: 85rem;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+  }
+  .sitio-logo { display: block; width: 12.5rem; height: auto; }
+  @media (max-width: 30rem) {
+    .sitio-cab .fila { padding: .75rem 1rem; }
+    .sitio-logo { width: 9.5rem; }
+  }
+
+  /* ---------- Portada: el azul del sitio, con las franjas dorada y celeste de los flyers ---------- */
+  .portada {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(60rem 30rem at 92% -10%, rgba(255, 255, 255, .13), transparent 62%),
+      linear-gradient(165deg, #2b34d8 0%, var(--azul) 48%, #181fae 100%);
+    color: #fff;
+  }
+  .portada::before {   /* las dos franjas en diagonal de la esquina, como en los flyers */
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: clamp(11rem, 30vw, 24rem);
+    aspect-ratio: 370 / 75;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 370 75' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 255,0 0,45' fill='%23f6c445'/%3E%3Cpolygon points='0,45 255,0 370,0 0,75' fill='%231576a8'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  }
+  .portada .contenedor { position: relative; padding-top: 3.75rem; padding-bottom: 5.5rem; }
+  .portada .antetitulo {
+    display: inline-block;
+    margin: 0 0 .85rem;
+    padding: .4rem .9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .14);
+    font: 600 .8125rem/1.2 var(--fuente-ui);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .portada h1 {
+    margin: 0;
+    font-family: var(--fuente);
+    font-size: 2.5rem;
+    font-size: clamp(2.375rem, 1.5rem + 3.6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -.01em;
+  }
+  .portada h1 .anio { color: var(--oro); }
+  .portada .bajada {
+    margin: .9rem 0 0;
+    max-width: 34em;
+    font: 400 1.125rem/1.5 var(--fuente-ui);
+    font-size: clamp(1rem, .92rem + .4vw, 1.25rem);
+    opacity: .95;
+  }
+  @media (max-width: 40rem) {
+    .portada .contenedor { padding-top: 2.75rem; padding-bottom: 4.75rem; }
+  }
+
+  /* ---------- Botones, como los del sitio ---------- */
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    padding: .85rem 1.5rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--verde);
+    color: var(--azul);
+    font: 600 1rem/1.15 var(--fuente-ui);
+    letter-spacing: .2px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .boton:hover { background: var(--verde-hover); }
+  .boton:active { transform: translateY(1px); }
+  .boton:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+  .boton-borde {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .7rem 1.15rem;
+    border: 1px solid var(--azul);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--azul);
+    font: 500 .9375rem/1.2 var(--fuente-ui);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease;
+  }
+  .boton-borde:hover { background: var(--azul-fondo); }
+  .boton-borde:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+
+  /* ---------- El buscador: sede y carrera ---------- */
+  .buscador { position: relative; z-index: 2; margin-top: -3.25rem; }
+  .panel {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    padding: 1.5rem 1.5rem 1.6rem;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 14px 34px rgba(20, 26, 120, .17), 0 2px 6px rgba(20, 26, 120, .06);
+  }
+  @media (min-width: 62rem) {
+    .panel { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); padding: 1.75rem 2rem 1.9rem; }
+  }
+  @media (max-width: 30rem) { .panel { padding: 1.25rem 1rem 1.35rem; border-radius: 14px; } }
+  .rotulo {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0 0 .8rem;
+    color: var(--azul);
+    font: 600 1.0625rem/1.3 var(--fuente-ui);
+  }
+  .rotulo .num {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--azul);
+    color: #fff;
+    font-size: .875rem;
+    font-weight: 600;
+  }
+  .sedes { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .sede {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding: .5rem .6rem .5rem 1rem;
+    border: 1.5px solid #cfd3ea;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--texto);
+    font: 500 .9375rem/1.2 var(--fuente-ui);
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .sede:hover { border-color: var(--azul); }
+  .sede:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+  .sede .cuenta {
+    min-width: 1.6rem;
+    padding: .15rem .45rem;
+    border-radius: 999px;
+    background: var(--gris-fondo);
+    color: var(--texto-suave);
+    font-size: .8125rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .sede[aria-pressed="true"] { border-color: var(--azul); background: var(--azul); color: #fff; }
+  .sede[aria-pressed="true"] .cuenta { background: rgba(255, 255, 255, .22); color: #fff; }
+  .sede.sin-cursos { border-style: dashed; color: var(--texto-suave); }
+  .sede.sin-cursos .cuenta { background: transparent; }
+  @media (max-width: 30rem) {
+    .sede { font-size: .875rem; padding-left: .85rem; }
+  }
+  .select { position: relative; }
+  .select select {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    min-height: 3rem;
+    padding: .75rem 2.75rem .75rem 1rem;
+    border: 1.5px solid #cfd3ea;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--texto);
+    font: 500 1rem/1.3 var(--fuente-ui);
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .select select:hover { border-color: var(--azul); }
+  .select select:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; border-color: var(--azul); }
+  .select::after {     /* la flechita */
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 1.1rem;
+    width: .55rem;
+    height: .55rem;
+    border-right: 2px solid var(--azul);
+    border-bottom: 2px solid var(--azul);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  .campo .ayuda { margin: .6rem 0 0; color: var(--texto-suave); font: 400 .875rem/1.45 var(--fuente-ui); }
+
+  .resumen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1.25rem;
+    margin: 1.6rem 0 .25rem;
+  }
+  .resumen p { margin: 0; max-width: 46rem; font: 400 1rem/1.45 var(--fuente-ui); }
+  .resumen strong { color: var(--azul); font-weight: 600; }
+
+  /* ---------- Los cursos, agrupados por sede ---------- */
+  .resultados { padding: 1.25rem 0 3.5rem; }
+  .sede-bloque { scroll-margin-top: 1rem; }
+  .sede-bloque + .sede-bloque { margin-top: 2.75rem; }
+  .sede-titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .85rem;
+    margin: 0 0 1.25rem;
+    padding-bottom: .65rem;
+    border-bottom: 2px solid var(--linea);
+    color: var(--azul);
+    font: 800 1.625rem/1.15 var(--fuente);
+    font-size: clamp(1.375rem, 1.15rem + .9vw, 1.75rem);
+  }
+  .sede-titulo .cuantos { color: var(--texto-suave); font: 500 .9375rem/1.2 var(--fuente-ui); }
+  .tarjetas { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 54rem) { .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .curso {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.35rem 1.35rem 1.3rem;
+    border: 1px solid var(--linea);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--sombra);
+    scroll-margin-top: 1rem;
+  }
+  @media (max-width: 30rem) { .curso { padding: 1.15rem 1rem 1.1rem; } }
+  .curso-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .curso-sede {
+    margin: 0 0 .25rem;
+    color: var(--verde-oscuro);
+    font: 600 .75rem/1.2 var(--fuente-ui);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .curso-titulo { margin: 0; color: var(--azul); font: 800 1.5rem/1.15 var(--fuente); font-size: clamp(1.3125rem, 1.2rem + .5vw, 1.5625rem); }
+  .curso-detalle { margin: .4rem 0 0; font: 600 .9375rem/1.4 var(--fuente); }
+  .curso-flyer {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .35rem;
+    padding: .15rem;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--azul);
+    font: 500 .75rem/1.1 var(--fuente-ui);
+    cursor: pointer;
+  }
+  .curso-flyer img {
+    display: block;
+    width: 4.25rem;
+    height: 5.3rem;
+    border-radius: 6px;
+    object-fit: cover;
+    object-position: top;
+    background: var(--gris-fondo);
+    box-shadow: 0 2px 8px rgba(10, 20, 80, .22);
+    transition: transform .2s ease;
+  }
+  .curso-flyer:hover img { transform: translateY(-2px) rotate(-2deg); }
+  .curso-flyer:hover span { text-decoration: underline; }
+  .curso-flyer:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+
+  .curso-intro { min-width: 0; }
+  .curso-carreras { margin: .7rem 0 0; font-size: .96875rem; line-height: 1.5; }
+  details.curso-carreras summary { cursor: pointer; list-style: none; }
+  details.curso-carreras summary::-webkit-details-marker { display: none; }
+  details.curso-carreras .mas { color: var(--azul); font: 500 .875rem/1.4 var(--fuente-ui); text-decoration: underline; text-underline-offset: .15em; white-space: nowrap; }
+  details.curso-carreras summary:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; border-radius: 4px; }
+  details.curso-carreras[open] summary { display: none; }
+  details.curso-carreras p { margin: 0; }
+  .curso-carreras .rot { color: var(--texto-suave); font: 600 .8125rem/1 var(--fuente-ui); letter-spacing: .04em; text-transform: uppercase; }
+  mark { padding: .05em .25em; border-radius: 4px; background: var(--resaltado); color: inherit; font-weight: 700; }
+  .curso-texto { margin: 0; font-size: .96875rem; }
+  .curso-datos { display: grid; gap: .35rem; margin: 0; font: 400 .9375rem/1.4 var(--fuente-ui); }
+  .curso-datos div { display: flex; flex-wrap: wrap; gap: 0 .5rem; }
+  .curso-datos dt { min-width: 5.25rem; color: var(--texto-suave); font-weight: 600; }
+  .curso-datos dd { margin: 0; font-weight: 500; }
+
+  .curso-accion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.25rem;
+    padding: 1rem 1.1rem;
+    border-radius: 12px;
+    background: var(--gris-fondo);
+  }
+  .accion-texto { min-width: 0; }
+  .accion-rot {
+    margin: 0 0 .6rem;
+    color: var(--texto-suave);
+    font: 600 .8125rem/1.35 var(--fuente-ui);
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  .accion-nota { margin: .55rem 0 0; color: var(--texto-suave); font: 400 .875rem/1.35 var(--fuente-ui); overflow-wrap: anywhere; }
+  .qr { flex: none; margin: 0; text-align: center; }
+  .qr svg { display: block; width: 7.25rem; height: 7.25rem; border-radius: 6px; background: #fff; }
+  .qr figcaption { margin-top: .4rem; color: var(--texto-suave); font: 500 .6875rem/1.2 var(--fuente-ui); }
+  /* En el celular el QR no sirve (no se puede escanear la misma pantalla): queda el botón, que lleva al mismo lugar. */
+  @media (max-width: 47.99rem) {
+    .qr { display: none; }
+    .curso-accion .boton { width: 100%; }
+    .accion-texto { flex: 1; }
+  }
+
+  .curso-clave { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0; font: 500 .9375rem/1.3 var(--fuente-ui); }
+  .curso-clave .rot { color: var(--texto-suave); font-weight: 600; }
+  .curso-clave code {
+    padding: .3rem .6rem;
+    border-radius: 6px;
+    background: var(--resaltado);
+    color: #1d1d1d;
+    font: 700 1.0625rem/1.2 ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    letter-spacing: .03em;
+    -webkit-user-select: all;
+    user-select: all;
+  }
+  .mini {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .35rem .7rem;
+    border: 1px solid #cfd3ea;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--azul);
+    font: 500 .8125rem/1.2 var(--fuente-ui);
+    cursor: pointer;
+  }
+  .mini:hover { border-color: var(--azul); background: var(--azul-fondo); }
+  .mini:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+  .curso-consultas { display: flex; align-items: flex-start; gap: .6rem; margin: 0; font: 400 .9375rem/1.4 var(--fuente-ui); }
+  .curso-consultas .ico { margin-top: .15rem; color: var(--azul); }
+  .curso-consultas .rot { color: var(--texto-suave); font-weight: 600; }
+  .curso-consultas a { color: var(--azul); font-weight: 600; overflow-wrap: anywhere; text-underline-offset: .15em; }
+
+  .sin-resultados, .error-datos {
+    padding: 1.5rem;
+    border: 1px dashed #cfd3ea;
+    border-radius: 14px;
+    background: var(--gris-fondo);
+    font: 400 1rem/1.5 var(--fuente-ui);
+  }
+  .sin-resultados p, .error-datos p { margin: 0; }
+  .sin-resultados p + p { margin-top: .6rem; }
+
+  /* ---------- Visor del flyer ---------- */
+  .visor {
+    width: min(36rem, calc(100vw - 1.5rem));
+    max-width: none;
+    max-height: calc(100dvh - 1.5rem);
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--texto);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .4);
+    overflow: hidden;
+  }
+  .visor[open] { display: flex; flex-direction: column; }
+  .visor::backdrop { background: rgba(8, 12, 60, .74); }
+  .visor-cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem .85rem .85rem 1.25rem; border-bottom: 1px solid var(--linea); }
+  .visor-cab h2 { margin: 0; color: var(--azul); font: 700 1.0625rem/1.3 var(--fuente); }
+  .cerrar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gris-fondo);
+    color: var(--texto);
+    cursor: pointer;
+  }
+  .cerrar:hover { background: var(--azul-fondo); color: var(--azul); }
+  .cerrar:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+  .visor-img { flex: 1 1 auto; min-height: 0; overflow: auto; background: var(--gris-fondo); }
+  .visor-img img { display: block; width: 100%; height: auto; }
+  .visor-acciones { display: flex; flex-wrap: wrap; gap: .6rem; padding: .9rem 1.25rem 1.1rem; border-top: 1px solid var(--linea); }
+  @media (max-width: 30rem) { .visor-acciones > * { flex: 1 1 100%; } }
+
+  /* ---------- Aviso corto ("Clave copiada") ---------- */
+  .aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    z-index: 60;
+    max-width: calc(100vw - 2rem);
+    padding: .75rem 1.15rem;
+    border-radius: 10px;
+    background: #171c4f;
+    color: #fff;
+    font: 500 .9375rem/1.3 var(--fuente-ui);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .3);
+    opacity: 0;
+    transform: translate(-50%, 1rem);
+    transition: opacity .2s ease, transform .2s ease;
+    pointer-events: none;
+  }
+  .aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- La nota propia de la página, antes del pie ---------- */
+  .nota-pagina { background: var(--gris-fondo); border-top: 1px solid var(--linea); }
+  .nota-pagina .contenedor { padding-top: 1.5rem; padding-bottom: 1.6rem; }
+  .nota-pagina p { margin: 0; max-width: 52em; color: var(--texto-suave); font: 400 .875rem/1.55 var(--fuente-ui); }
+  .nota-pagina p + p { margin-top: .4rem; }
+
+  /* ---------- Pie: la franja azul del sitio, solo con el logo ---------- */
+  .sitio-pie {
+    background: var(--azul);
+    padding: 2.5rem 0;
+    padding: clamp(1.75rem, 5vw, 3rem) 0;
+  }
+  .sitio-pie .contenedor { display: flex; justify-content: center; }
+  .pie-logo { display: block; width: 10rem; height: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== Cabecera con el diseño del sitio nuevo de la Facultad =====================
+     Solo el logo: sin enlaces ni datos del sitio, que todavía está en prueba.
+     Si esta página se incorpora dentro del sitio, este bloque y el pie sobran: el sitio pone los suyos. -->
+<header class="sitio-cab">
+  <div class="fila">
+    <img class="sitio-logo" src="sitio/logo-fcncs-blanco.png" width="551" height="163" alt="FCNCS, Facultad de Ciencias Naturales y Ciencias de la Salud">
+  </div>
+</header>
+<!-- ===================== Fin de la cabecera ===================== -->
+
+<main>
+  <section class="portada">
+    <div class="contenedor">
+      <p class="antetitulo">Cursos de nivelación</p>
+      <h1>Ingreso <span class="anio">2027</span></h1>
+      <p class="bajada">Elegí tu sede y tu carrera: te mostramos qué cursos tenés que hacer, cómo inscribirte y a quién consultar.</p>
+    </div>
+  </section>
+
+  <section class="buscador" aria-label="Buscá tus cursos">
+    <div class="contenedor">
+      <div class="panel">
+        <div class="campo">
+          <p class="rotulo" id="rotulo-sede"><span class="num" aria-hidden="true">1</span> ¿En qué sede vas a estudiar?</p>
+          <div class="sedes" id="sedes" role="group" aria-labelledby="rotulo-sede"></div>
+        </div>
+        <div class="campo">
+          <label class="rotulo" for="carrera"><span class="num" aria-hidden="true">2</span> ¿Qué carrera?</label>
+          <div class="select">
+            <select id="carrera">
+              <option value="">Todas las carreras</option>
+            </select>
+          </div>
+          <p class="ayuda">El botón verde de cada curso lleva al mismo lugar que el código QR del flyer.</p>
+        </div>
+      </div>
+      <div class="resumen">
+        <p id="resumen" aria-live="polite"></p>
+        <button type="button" class="boton-borde" id="compartir">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          Compartir esta búsqueda
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="resultados" aria-label="Cursos">
+    <div class="contenedor" id="lista">
+      <noscript><div class="error-datos"><p>Para ver los cursos, activá JavaScript en tu navegador.</p></div></noscript>
+    </div>
+  </section>
+
+  <section class="nota-pagina">
+    <div class="contenedor">
+      <p>La información de cada curso es la de su flyer. Esta página se va a ir actualizando a medida que se sumen cursos.</p>
+      <p id="actualizado"></p>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== Pie con el diseño del sitio nuevo: solo el logo, sin datos ===================== -->
+<footer class="sitio-pie">
+  <div class="contenedor">
+    <img class="pie-logo" src="sitio/logo-fcncs-blanco.png" width="551" height="163" alt="FCNCS, Facultad de Ciencias Naturales y Ciencias de la Salud" loading="lazy">
+  </div>
+</footer>
+<!-- ===================== Fin del pie ===================== -->
+
+<dialog class="visor" id="visor" aria-labelledby="visor-titulo">
+  <div class="visor-cab">
+    <h2 id="visor-titulo">Flyer</h2>
+    <button type="button" class="cerrar" id="visor-cerrar" aria-label="Cerrar">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="visor-img"><img id="visor-img" alt=""></div>
+  <div class="visor-acciones">
+    <a class="boton" id="visor-descargar" href="#" download>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+      Descargar
+    </a>
+    <a class="boton-borde" id="visor-pdf" href="#" download hidden>PDF (con los enlaces)</a>
+    <button type="button" class="boton-borde" id="visor-compartir">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+      Compartir
+    </button>
+  </div>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="js/qrcode.min.js"></script>
+<script src="cursos.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  // Autoría (también al principio del archivo y en <meta name="author">).
+  console.info("Cursos de nivelación · Ingreso 2027 · FCNyCS – UNPSJB\nAutor: Cristian Ariel Galego.⁠​‌​​​​‌‌​‌​​​​​‌​‌​​​‌‌‌​​‌​‌‌​‌​​‌‌​​‌​​​‌‌​​​​​​‌‌​​‌​​​‌‌​‌‌​⁠ Desarrollado con asistencia de Claude (IA de Anthropic).");
+
+  const DATOS = window.CURSOS_NIVELACION;
+  const $ = (s, el = document) => el.querySelector(s);
+  const lista = $("#lista");
+  const resumen = $("#resumen");
+  const selCarrera = $("#carrera");
+  const cajaSedes = $("#sedes");
+  const visor = $("#visor");
+
+  if (!DATOS || !Array.isArray(DATOS.sedes) || !Array.isArray(DATOS.cursos)) {
+    lista.innerHTML = '<div class="error-datos"><p>No se pudieron cargar los cursos. Probá recargar la página.</p></div>';
+    $(".buscador").hidden = true;
+    return;
+  }
+
+  /* ---------- Utilidades ---------- */
+  const sinAcentos = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const slug = (s) => sinAcentos(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const porNombre = (a, b) => a.localeCompare(b, "es", { sensitivity: "base" });
+  const plural = (n, uno, varios) => (n === 1 ? `1 ${uno}` : `${n} ${varios}`);
+  // "A, B y C" (o "e" si la última empieza con sonido de i: "Química e Ingeniería")
+  const enumerar = (arr) => {
+    if (arr.length < 2) return arr.join("");
+    const ultimo = arr[arr.length - 1];
+    const nexo = /^(i|hi)(?![aeiouáéíóú])/i.test(sinAcentos(ultimo.replace(/<[^>]+>/g, ""))) ? " e " : " y ";
+    return arr.slice(0, -1).join(", ") + nexo + ultimo;
+  };
+
+  const ICONOS = {
+    formulario: '<path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Z"/><path d="M16 5h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2"/><path d="M9 12h6M9 16h4"/>',
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+    carpeta: '<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/>',
+    aula: '<rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16.5V20"/>',
+    correo: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    web: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    copiar: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
+  };
+  const icono = (nombre) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[nombre] || ICONOS.web}</svg>`;
+  const tipoDeEnlace = (url) => {
+    if (/^mailto:/i.test(url)) return "correo";
+    if (/docs\.google\.com\/forms|forms\.gle/i.test(url)) return "formulario";
+    if (/instagram\.com/i.test(url)) return "instagram";
+    if (/drive\.google\.com|docs\.google\.com/i.test(url)) return "carpeta";
+    if (/campus|moodle|course\/view/i.test(url)) return "aula";
+    return "web";
+  };
+  const correoDe = (mailto) => { try { return decodeURIComponent(mailto.slice(7).split("?")[0]); } catch (e) { return mailto.slice(7).split("?")[0]; } };
+  const enlaceExterno = (url) => (/^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : "");
+
+  /* ---------- QR: se dibujan con la biblioteca qrcode-generator ---------- */
+  const qrHechos = new Map();
+  function qrSvg(texto) {
+    if (qrHechos.has(texto)) return qrHechos.get(texto);
+    let svg = "";
+    try {
+      if (typeof qrcode === "function") {
+        if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs["UTF-8"]) qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+        const qr = qrcode(0, "M");
+        qr.addData(texto);
+        qr.make();
+        const n = qr.getModuleCount(), m = 3;
+        let d = "";
+        for (let y = 0; y < n; y++) {
+          for (let x = 0; x < n; ) {
+            if (!qr.isDark(y, x)) { x++; continue; }
+            let fin = x;
+            while (fin < n && qr.isDark(y, fin)) fin++;
+            d += `M${x + m} ${y + m}h${fin - x}v1h${x - fin}z`;
+            x = fin;
+          }
+        }
+        const t = n + 2 * m;
+        svg = `<svg viewBox="0 0 ${t} ${t}" shape-rendering="crispEdges" role="img" aria-label="Código QR"><rect width="${t}" height="${t}" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
+      }
+    } catch (e) { svg = ""; }
+    qrHechos.set(texto, svg);
+    return svg;
+  }
+
+  /* ---------- Datos ---------- */
+  const SEDES = DATOS.sedes.filter((s) => s && s.id && s.nombre);
+  const sedePorId = new Map(SEDES.map((s) => [s.id, s]));
+  const usados = new Set();
+  const CURSOS = DATOS.cursos
+    .filter((c) => c && sedePorId.has(c.sede) && c.curso)
+    .map((c) => {
+      let id = slug(`${c.sede}-${c.curso}`), k = 2;
+      while (usados.has(id)) id = slug(`${c.sede}-${c.curso}`) + "-" + k++;
+      usados.add(id);
+      const carreras = (c.carreras || []).map((x) => String(x).trim()).filter(Boolean);
+      return Object.assign({}, c, { id, carreras, claves: carreras.map(slug) });
+    });
+  const nombreCarrera = new Map();
+  CURSOS.forEach((c) => c.carreras.forEach((n, i) => { if (!nombreCarrera.has(c.claves[i])) nombreCarrera.set(c.claves[i], n); }));
+
+  const carrerasDe = (sede) => {
+    const ks = new Set();
+    CURSOS.forEach((c) => { if (!sede || c.sede === sede) c.claves.forEach((k) => ks.add(k)); });
+    return [...ks].sort((a, b) => porNombre(nombreCarrera.get(a), nombreCarrera.get(b)));
+  };
+
+  /* ---------- Estado: sale de la dirección (?sede=...&carrera=...), así se puede compartir ---------- */
+  const estado = { sede: "", carrera: "" };
+  const params = new URLSearchParams(location.search);
+  if (sedePorId.has(params.get("sede"))) estado.sede = params.get("sede");
+  if (nombreCarrera.has(slug(params.get("carrera") || ""))) estado.carrera = slug(params.get("carrera"));
+  if (estado.carrera && !carrerasDe(estado.sede).includes(estado.carrera)) estado.carrera = "";
+
+  const coincide = (c, sede = estado.sede, carrera = estado.carrera) =>
+    (!sede || c.sede === sede) && (!carrera || c.claves.includes(carrera));
+
+  function direccion() {
+    const p = new URLSearchParams();
+    if (estado.sede) p.set("sede", estado.sede);
+    if (estado.carrera) p.set("carrera", estado.carrera);
+    const q = p.toString();
+    return location.pathname + (q ? "?" + q : "") + location.hash;
+  }
+
+  /* ---------- Dibujo ---------- */
+  function dibujarSedes() {
+    const opciones = [{ id: "", nombre: "Todas" }].concat(SEDES);
+    cajaSedes.innerHTML = opciones.map((s) => {
+      const n = CURSOS.filter((c) => coincide(c, s.id, estado.carrera)).length;
+      const activa = estado.sede === s.id;
+      const titulo = s.id ? `${plural(n, "curso", "cursos")} en ${s.nombre}` : `${plural(n, "curso", "cursos")} en total`;
+      return `<button type="button" class="sede${n ? "" : " sin-cursos"}" data-sede="${esc(s.id)}" aria-pressed="${activa}" title="${esc(titulo)}">${esc(s.nombre)} <span class="cuenta" aria-hidden="true">${n}</span><span class="sr">, ${esc(titulo)}</span></button>`;
+    }).join("");
+  }
+
+  function dibujarCarreras() {
+    const ks = carrerasDe(estado.sede);
+    selCarrera.innerHTML = '<option value="">Todas las carreras</option>' +
+      ks.map((k) => `<option value="${esc(k)}">${esc(nombreCarrera.get(k))}</option>`).join("");
+    selCarrera.value = estado.carrera;
+  }
+
+  function listaCarreras(c, carreras) {
+    if (!carreras.length) return "";
+    const completa = `<span class="rot">Para</span> ${enumerar(carreras)}.`;
+    const i = c.claves.indexOf(estado.carrera);
+    if (i < 0 || carreras.length < 4) return `<p class="curso-carreras">${completa}</p>`;
+    const resto = carreras.length - 1;
+    return `<details class="curso-carreras"><summary><span class="rot">Para</span> ${carreras[i]} <span class="mas">y ${resto} carreras más</span></summary><p>${completa}</p></details>`;
+  }
+
+  function tarjeta(c) {
+    const sede = sedePorId.get(c.sede).nombre;
+    const partes = [];
+    const carreras = c.carreras.map((n, i) => (c.claves[i] === estado.carrera ? `<mark>${esc(n)}</mark>` : esc(n)));
+    const miniatura = c.miniatura || c.flyer;
+
+    partes.push(`<div class="curso-cab"><div class="curso-intro">
+        <p class="curso-sede">${esc(sede)}</p>
+        <h3 class="curso-titulo">${esc(c.curso)}</h3>
+        ${c.detalle ? `<p class="curso-detalle">${esc(c.detalle)}</p>` : ""}
+        ${listaCarreras(c, carreras)}
+      </div>
+      ${c.flyer ? `<button type="button" class="curso-flyer" data-flyer="${esc(c.id)}" aria-label="Ver el flyer de ${esc(c.curso)}, ${esc(sede)}"><img src="${esc(miniatura)}" alt="" width="68" height="85" loading="lazy" decoding="async"><span>Ver flyer</span></button>` : ""}
+    </div>`);
+    if (c.texto) partes.push(`<p class="curso-texto">${esc(c.texto)}</p>`);
+    if (Array.isArray(c.datos) && c.datos.length) {
+      partes.push(`<dl class="curso-datos">${c.datos.map((d) => `<div><dt>${esc(d[0])}</dt><dd>${esc(d[1])}</dd></div>`).join("")}</dl>`);
+    }
+    if (c.boton && c.boton.url) {
+      const url = c.boton.url, tipo = tipoDeEnlace(url);
+      const cuenta = tipo === "instagram" ? (url.match(/instagram\.com\/([^/?#]+)/i) || [])[1] : "";
+      const textoNota = c.boton.nota || (tipo === "correo" ? correoDe(url) : cuenta ? "@" + cuenta : "");
+      const nota = textoNota ? `<p class="accion-nota">${esc(textoNota)}</p>` : "";
+      const qr = qrSvg(url);
+      partes.push(`<div class="curso-accion">
+          <div class="accion-texto">
+            ${c.boton.rotulo ? `<p class="accion-rot">${esc(c.boton.rotulo)}</p>` : ""}
+            <a class="boton" href="${esc(url)}"${enlaceExterno(url)}>${icono(tipo)}${esc(c.boton.texto || "Abrir")}</a>
+            ${nota}
+          </div>
+          ${qr ? `<figure class="qr">${qr}<figcaption>Escaneá con el celular</figcaption></figure>` : ""}
+        </div>`);
+    }
+    if (c.clave) {
+      partes.push(`<p class="curso-clave"><span class="rot">Clave de automatriculación</span> <code>${esc(c.clave)}</code>
+        <button type="button" class="mini" data-copiar="${esc(c.clave)}">${icono("copiar")}Copiar</button></p>`);
+    }
+    if (c.consultas) {
+      const asunto = `Consulta Curso de Nivelación de ${c.curso} - Ingreso 2027 - Sede ${sede}`;
+      partes.push(`<p class="curso-consultas">${icono("correo")}<span><span class="rot">${esc(c.consultasRotulo || "Consultas")}:</span>
+        <a href="mailto:${esc(c.consultas)}?subject=${esc(encodeURIComponent(asunto))}">${esc(c.consultas)}</a></span></p>`);
+    }
+    return `<article class="curso" id="${esc(c.id)}">${partes.join("")}</article>`;
+  }
+
+  function dibujarLista() {
+    const visibles = CURSOS.filter((c) => coincide(c));
+    const html = SEDES.map((s) => {
+      const cs = visibles.filter((c) => c.sede === s.id);
+      if (!cs.length) return "";
+      return `<section class="sede-bloque" id="sede-${esc(s.id)}" aria-labelledby="titulo-${esc(s.id)}">
+          <h2 class="sede-titulo" id="titulo-${esc(s.id)}">${esc(s.nombre)} <span class="cuantos">${plural(cs.length, "curso", "cursos")}</span></h2>
+          <div class="tarjetas">${cs.map(tarjeta).join("")}</div>
+        </section>`;
+    }).join("");
+    lista.innerHTML = html || `<div class="sin-resultados"><p>No hay cursos cargados para esta búsqueda.</p><p><button type="button" class="boton-borde" data-limpiar>Ver todos los cursos</button></p></div>`;
+
+    // Resumen
+    const n = visibles.length;
+    const sedes = new Set(visibles.map((c) => c.sede)).size;
+    const sede = estado.sede ? sedePorId.get(estado.sede).nombre : "";
+    const carrera = estado.carrera ? nombreCarrera.get(estado.carrera) : "";
+    let txt;
+    if (!n) txt = "No encontramos cursos para esta búsqueda.";
+    else if (!sede && !carrera) txt = `Hay <strong>${plural(n, "curso", "cursos")}</strong> en ${plural(sedes, "sede", "sedes")}. Elegí tu sede y tu carrera para ver solo los tuyos.`;
+    else if (sede && !carrera) txt = `<strong>${plural(n, "curso", "cursos")}</strong> en ${esc(sede)}. Elegí tu carrera para ver cuáles tenés que hacer.`;
+    else if (!sede) txt = `Para <strong>${esc(carrera)}</strong> hay ${plural(n, "curso", "cursos")} en ${plural(sedes, "sede", "sedes")}. Elegí tu sede para ver los tuyos.`;
+    else txt = `Para estudiar <strong>${esc(carrera)}</strong> en <strong>${esc(sede)}</strong>: ${n === 1 ? "este es el curso" : `estos son los ${n} cursos`}.`;
+    resumen.innerHTML = txt;
+  }
+
+  function dibujar() {
+    dibujarSedes();
+    dibujarCarreras();
+    dibujarLista();
+    try { history.replaceState(null, "", direccion()); } catch (e) { /* algunas vistas previas no dejan cambiar la dirección */ }
+  }
+
+  /* ---------- Eventos ---------- */
+  cajaSedes.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-sede]");
+    if (!b) return;
+    estado.sede = b.dataset.sede;
+    if (estado.carrera && !carrerasDe(estado.sede).includes(estado.carrera)) estado.carrera = "";
+    dibujar();
+  });
+  selCarrera.addEventListener("change", () => { estado.carrera = selCarrera.value; dibujar(); });
+
+  const aviso = $("#aviso");
+  let avisoTiempo;
+  function avisar(texto) {
+    const destino = visor.open ? visor : document.body;
+    if (aviso.parentNode !== destino) destino.appendChild(aviso);
+    aviso.textContent = texto;
+    aviso.classList.add("visible");
+    clearTimeout(avisoTiempo);
+    avisoTiempo = setTimeout(() => aviso.classList.remove("visible"), 2400);
+  }
+  async function copiar(texto) {
+    try { await navigator.clipboard.writeText(texto); return true; } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      (visor.open ? visor : document.body).appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+  }
+  const enlaceCompleto = () => location.origin + direccion();
+
+  $("#compartir").addEventListener("click", async () => {
+    const url = enlaceCompleto();
+    const titulo = "Cursos de nivelación · Ingreso 2027 · FCNyCS – UNPSJB";
+    if (navigator.share) {
+      try { await navigator.share({ title: titulo, url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    avisar((await copiar(url)) ? "Enlace copiado: ya lo podés pegar donde quieras" : url);
+  });
+
+  lista.addEventListener("click", async (ev) => {
+    const f = ev.target.closest("[data-flyer]");
+    if (f) { abrirFlyer(CURSOS.find((c) => c.id === f.dataset.flyer)); return; }
+    const k = ev.target.closest("[data-copiar]");
+    if (k) { avisar((await copiar(k.dataset.copiar)) ? `Clave copiada: ${k.dataset.copiar}` : "No se pudo copiar: seleccioná la clave a mano"); return; }
+    if (ev.target.closest("[data-limpiar]")) { estado.sede = ""; estado.carrera = ""; dibujar(); }
+  });
+
+  /* ---------- Visor del flyer ---------- */
+  const visorImg = $("#visor-img");
+  let flyerAbierto = null, flyerArchivo = null;
+  const nombreArchivo = (ruta) => ruta.split("/").pop();
+  function abrirFlyer(c) {
+    if (!c || !c.flyer) return;
+    if (typeof visor.showModal !== "function") { window.open(c.flyer, "_blank", "noopener"); return; }
+    const sede = sedePorId.get(c.sede).nombre;
+    flyerAbierto = c;
+    flyerArchivo = null;
+    $("#visor-titulo").textContent = `${c.curso} · ${sede}`;
+    visorImg.src = c.flyer;
+    visorImg.alt = `Flyer del curso de nivelación ${c.curso}, sede ${sede}, Ingreso 2027`;
+    const desc = $("#visor-descargar");
+    desc.href = c.flyer;
+    desc.setAttribute("download", "Ingreso2027-" + nombreArchivo(c.flyer));
+    const pdf = $("#visor-pdf");
+    pdf.hidden = !c.pdf;
+    if (c.pdf) { pdf.href = c.pdf; pdf.setAttribute("download", "Ingreso2027-" + nombreArchivo(c.pdf)); }
+    visor.showModal();
+    $(".visor-img").scrollTop = 0;
+    // Se baja la imagen de antemano para poder compartirla como archivo (en el celular).
+    if (navigator.canShare) {
+      fetch(c.flyer).then((r) => (r.ok ? r.blob() : null)).then((b) => {
+        if (b && flyerAbierto === c) flyerArchivo = new File([b], "Ingreso2027-" + nombreArchivo(c.flyer), { type: b.type || "image/png" });
+      }).catch(() => {});
+    }
+  }
+  $("#visor-cerrar").addEventListener("click", () => visor.close());
+  visor.addEventListener("click", (ev) => { if (ev.target === visor) visor.close(); });
+  visor.addEventListener("close", () => { flyerAbierto = null; flyerArchivo = null; });
+  $("#visor-compartir").addEventListener("click", async () => {
+    const c = flyerAbierto;
+    if (!c) return;
+    const sede = sedePorId.get(c.sede).nombre;
+    const p = new URLSearchParams({ sede: c.sede });
+    const url = location.origin + location.pathname + "?" + p.toString();
+    const titulo = `Curso de nivelación ${c.curso} · ${sede} · Ingreso 2027`;
+    const texto = `${titulo}. Toda la información y la inscripción: ${url}`;
+    try {
+      if (flyerArchivo && navigator.canShare && navigator.canShare({ files: [flyerArchivo] })) {
+        await navigator.share({ files: [flyerArchivo], title: titulo, text: texto });
+        return;
+      }
+      if (navigator.share) { await navigator.share({ title: titulo, text: titulo, url }); return; }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    avisar((await copiar(url)) ? "Enlace copiado: ya lo podés pegar donde quieras" : url);
+  });
+
+  /* ---------- Fecha de actualización ---------- */
+  if (DATOS.actualizado) {
+    const f = new Date(DATOS.actualizado + "T12:00:00");
+    if (!isNaN(f)) $("#actualizado").textContent = "Última actualización: " + f.toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" }) + ".";
+  }
+
+  dibujar();
+})();
+</script>
+</body>
+</html>
